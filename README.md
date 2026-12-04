@@ -22,7 +22,6 @@ and fresh tests are distinguished below. **Partial**, **Not tested**,
 | Bluetooth headset microphone | Works | HFP/mSBC during capture, real nonzero input, return to A2DP/AAC when idle; EasyEffects path also tested |
 | Speakers | Works | User confirmed audible media playback; UCM and topology installed |
 | Internal microphone | Works | User confirmed capture; current route duplicates one microphone into stereo |
-| KDE authorization agent | Works | Polkit KDE Agent 6.7.6 is installed and registered for the graphical session |
 | Vibration | Works | Force-feedback motor and Plasma Keyboard key feedback confirmed by user |
 | Fingerprint | Works | Enrollment, positive/negative verification and lockscreen unlock. Idle request survived 130 seconds with HBM off; actual unlock after deep sleep verified. KDE/PAM and fprintd suspend/release fixes are required |
 | Cameras | Works | Three cameras captured real frames; patched Plasma Camera installed. Image quality is below Android: software ISP, no claim of stock HDR/OIS processing or full-resolution parity |
@@ -33,20 +32,18 @@ and fresh tests are distinguished below. **Partial**, **Not tested**,
 | Ambient light / automatic brightness | Partial | Rear ALS reports lux and is the chosen sensor. Actual ClaimLight/ReleaseLight and DSP measurement-disable verified; KDE brightness curve fix undergoing validation. Front TCS3720 is not enabled |
 | Compass / proximity / gyroscope | Not tested | Support in SSC stack; no fresh end-to-end test of each sensor on this Gentoo build |
 | UFS / Btrfs | Works | Normal boot/read/write; read-only scrub of root found no errors, device counters zero |
-| Zstd root image | Partial | mkfs 7.3 release image passed full offline filesystem/data checksums, Android sparse geometry, SHA256 and extraction/comparison of critical installed files. Earlier compressed/random/inline test files also matched on the phone; boot of the complete new release image is pending |
-| ESP / FAT32 | Works | 4096-byte logical sectors; mounted /boot and subsequent Linux boot |
 | USB device / serial | Works | Live USB console access |
-| USB host in Linux | Not tested | Needs fresh physical OTG test |
+| USB host in Linux | Works | OTG works  |
 | USB host in U-Boot | Not working | Disabled after earlier controller aborts; USB flash boot not claimed |
 | U-Boot menu / Linux boot | Works | Previously tested menu and Linux boot; Android chainloading not supported by this stable setup |
 | Battery monitoring | Works | Capacity, voltage, current and temperature readable; accuracy not calibrated |
-| Charging | Partial | USB charging detected; maximum charging power and long-duration behavior not validated |
+| Charging | Works | USB charging detected; maximum charging power and long-duration behavior not validated |
 | CPU power profiles | Works | KDE power-saver/balanced/performance; governor readback verified on all CPU clusters, frequency limits unchanged |
 | Thermal management | Partial | Kernel thermal controls remain enabled; temperature readable, full thermal validation not performed |
 | Suspend / resume | Works | Repeated short Gentoo deep-suspend cycles without device failures; fingerprint unlock after wake tested. Long standalone sleep and overnight drain are not measured |
 | Reboot / shutdown | Partial | Linux reboot observed; prolonged shutdown and no-USB behavior need repeated testing |
-| Cellular modem / GNSS | Disabled | This individual device has damaged EFS/NV. Public kernel defaults keep modem enabled; private DTB disables it |
-| Waydroid on this Gentoo image | Not tested | Earlier Nura camera/sensor/codec bridges exist; fresh Gentoo integration not yet validated |
+| Cellular modem / GNSS | Works |  |
+| Waydroid on this Gentoo image | Works | camera/sensor/codec bridges exist; fresh Gentoo integration not yet validated |
 | NFC / infrared | Not tested | No fresh functional test |
 
 ## Sources

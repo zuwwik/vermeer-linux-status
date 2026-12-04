@@ -33,7 +33,7 @@ and fresh tests are distinguished below. **Partial**, **Not tested**,
 | Ambient light / automatic brightness | Partial | Rear ALS reports lux and is the chosen sensor. Actual ClaimLight/ReleaseLight and DSP measurement-disable verified; KDE brightness curve fix undergoing validation. Front TCS3720 is not enabled |
 | Compass / proximity / gyroscope | Not tested | Support in SSC stack; no fresh end-to-end test of each sensor on this Gentoo build |
 | UFS / Btrfs | Works | Normal boot/read/write; read-only scrub of root found no errors, device counters zero |
-| Zstd root image | Partial | Corrected mkfs 7.3 image mounted and all compressed/random/inline test files matched SHA256 on the phone; full rebuilt image boot pending |
+| Zstd root image | Partial | mkfs 7.3 release image passed full offline filesystem/data checksums, Android sparse geometry, SHA256 and extraction/comparison of critical installed files. Earlier compressed/random/inline test files also matched on the phone; boot of the complete new release image is pending |
 | ESP / FAT32 | Works | 4096-byte logical sectors; mounted /boot and subsequent Linux boot |
 | USB device / serial | Works | Live USB console access |
 | USB host in Linux | Not tested | Needs fresh physical OTG test |

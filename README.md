@@ -5,7 +5,7 @@ Device: **Xiaomi vermeer**, Qualcomm **SM8550**, Adreno 740.
 Current test system: Gentoo ARM64/glibc, systemd, Plasma Wayland; kernel
 `7.2.0-vermeer-stable`, based on `4844081af` of
 [vermeer-mainline](https://github.com/zuwwik/vermeer-mainline/tree/vermeer-7.2-stable).
-Updated: 2026-12-04.
+Updated: 2026-12-05.
 
 **Works** means the described function was observed on this device. It does not
 promise Android feature parity or stability under every workload. User reports
@@ -31,17 +31,17 @@ and fresh tests are distinguished below. **Partial**, **Not tested**,
 | Accelerometer / rotation | Works | Sensor events and user-confirmed auto-rotation; automatic SSC/proxy startup verified after reboot |
 | Ambient light / automatic brightness | Partial | Rear ALS reports lux and is the chosen sensor. Actual ClaimLight/ReleaseLight and DSP measurement-disable verified; KDE brightness curve fix undergoing validation. Front TCS3720 is not enabled |
 | Compass / proximity / gyroscope | Works | Fresh Android SensorManager events from all five physical sensors, finite values and increasing timestamps; native SSC remains available |
-| UFS / Btrfs | Works | Normal boot/read/write; read-only scrub of root found no errors, device counters zero |
+| UFS / Btrfs | Works | Full read-only root/home scrubs and 512 MiB fsync/SHA write-read checks passed; device counters zero |
 | USB device / serial | Works | Live USB console access |
 | USB host in Linux | Works | User reports working OTG; not repeated in the current post-boot checks |
 | USB host in U-Boot | Not working | Disabled after earlier controller aborts; USB flash boot not claimed |
-| U-Boot menu / Linux boot | Works | Previously tested menu and Linux boot; Android chainloading not supported by this stable setup |
+| U-Boot menu / Linux boot | Works | Upstream merge 5bcd0f19d955 tested on Vermeer: boot/vendor_boot readback hashes, repeated UFS reads, Fastboot RAM transfer, USB Mass Storage reads and two Gentoo boots including a Linux reboot. Android chainloading and U-Boot USB host are not supported |
 | Battery monitoring | Works | Capacity, voltage, current and temperature readable; accuracy not calibrated |
 | Charging | Works | USB charging detected; maximum charging power and long-duration behavior not validated |
 | CPU / GPU power profiles | Works | Saver uses schedutil with big-cluster ceilings 1.786/1.843 GHz; little cluster unchanged. Balanced restores full CPU ranges and dynamic GPU. Performance selects CPU/GPU performance governors at stock limits. Readback and resume tested; battery-life gain not measured |
 | VPN | Works | WireGuard encrypted IPv4 and IPv6 traffic passed between isolated network namespaces; TUN and XFRM interfaces created. OpenVPN and its NetworkManager plugin installed; external provider configuration not tested |
-| Thermal management | Partial | Kernel thermal controls remain enabled; temperature readable, full thermal validation not performed |
-| Suspend / resume | Works | Repeated short Gentoo deep-suspend cycles without device failures; fingerprint unlock after wake tested. Long standalone sleep and overnight drain are not measured |
+| Thermal management | Partial | Stock thermal throttling observed during mixed load; protection unchanged. Some test attempts were stopped by conservative temperature guards; no overnight thermal/battery validation |
+| Suspend / resume | Works | Five measured 24–25 second deep-sleep cycles without USB passed; cameras, Iris, microphone and sensors available afterward. Fingerprint unlock after wake previously tested. USB-connected tests woke early; overnight drain is unmeasured |
 | Reboot / shutdown | Partial | Linux reboot observed; prolonged shutdown and no-USB behavior need repeated testing |
 | Cellular modem / GNSS | Works (reported) | User-maintained status; not revalidated here. This test handset has damaged EFS/NV and uses a private modem-disabled DTB; public kernel defaults keep it enabled |
 | Waydroid on this Gentoo image | Works | Android 13 ARM64-only boots; app-UID HTTPS, three camera streams and five physical sensors tested. Iris H.264 4K decode and H.264 encode passed concurrently with Linux VA-API. Other Android codec profiles retain software implementations; Android cgroup-v1 policy is not fully reproduced on this cgroup-v2 host |
@@ -50,6 +50,12 @@ and fresh tests are distinguished below. **Partial**, **Not tested**,
 The current stable kernel and newly generated generic initramfs rebooted
 successfully; VA-API, live camera frames and sensor availability were checked
 after that boot.
+
+On 05.12.2026, full 256 MiB and 1 GiB memory-pattern tests passed. Each
+power profile completed 120 seconds of concurrent CPU/VM, Vulkan, Iris 4K60
+transcode and microphone work. Thirty native camera open/close cycles and five
+simultaneous Android/Linux codec cycles passed. No panic, DSP crash or Btrfs
+error was observed in those bounded tests.
 
 Known boot warnings remain for a PMIC probe and audio device-link ordering.
 Known log limitations: a single GMU fenced-register delay was observed without

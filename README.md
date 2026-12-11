@@ -5,7 +5,7 @@ Device: **Xiaomi vermeer**, Qualcomm **SM8550**, Adreno 740.
 Current test system: Gentoo ARM64/glibc, systemd, Plasma Wayland; kernel
 `7.2.0-vermeer-stable`, based on `4844081af` of
 [vermeer-mainline](https://github.com/zuwwik/vermeer-mainline/tree/vermeer-7.2-stable).
-Updated: 2026-12-05.
+Updated: 2026-12-11.
 
 **Works** means the described function was observed on this device. It does not
 promise Android feature parity or stability under every workload. User reports
@@ -35,7 +35,7 @@ and fresh tests are distinguished below. **Partial**, **Not tested**,
 | USB device / serial | Works | Live USB console access |
 | USB host in Linux | Works | User reports working OTG; not repeated in the current post-boot checks |
 | USB host in U-Boot | Not working | Disabled after earlier controller aborts; USB flash boot not claimed |
-| U-Boot menu / Linux boot | Works | Upstream merge 5bcd0f19d955 tested on Vermeer: boot/vendor_boot readback hashes, repeated UFS reads, Fastboot RAM transfer, USB Mass Storage reads and two Gentoo boots including a Linux reboot. Android chainloading and U-Boot USB host are not supported |
+| U-Boot menu / Linux boot | Works | 2027.01-rc4 (64346e43f5ae) passed temporary Fastboot boot, USB console, repeated UFS reads and normal Gentoo boot after flashing slot B. Readback SHA-256 matched the embedded-DTB boot image and vendor boot. USB host and Android chainloading remain unsupported |
 | Battery monitoring | Works | Capacity, voltage, current and temperature readable; accuracy not calibrated |
 | Charging | Works | USB charging detected; maximum charging power and long-duration behavior not validated |
 | CPU / GPU power profiles | Works | Saver uses schedutil with big-cluster ceilings 1.786/1.843 GHz; little cluster unchanged. Balanced restores full CPU ranges and dynamic GPU. Performance selects CPU/GPU performance governors at stock limits. Readback and resume tested; battery-life gain not measured |
@@ -56,6 +56,12 @@ power profile completed 120 seconds of concurrent CPU/VM, Vulkan, Iris 4K60
 transcode and microphone work. Thirty native camera open/close cycles and five
 simultaneous Android/Linux codec cycles passed. No panic, DSP crash or Btrfs
 error was observed in those bounded tests.
+
+The December 10 Gentoo maintenance updated 12 Portage packages and the Telegram
+and GNOME Flatpaks. Waydroid 1.6.3-r2 stops the Vermeer sensor service at session
+shutdown. Two start/stop cycles exercised the cameras, sensors and hardware
+codecs. The sensor service stayed stopped afterward. During the December 11
+U-Boot validation, both DSPs, Wi-Fi and the sensor proxy came up after boot.
 
 Known boot warnings remain for a PMIC probe and audio device-link ordering.
 Known log limitations: a single GMU fenced-register delay was observed without
